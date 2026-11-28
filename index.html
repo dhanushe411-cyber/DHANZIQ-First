@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHANZIQ — Customer Registration | Web Design &amp; App Development</title>
+  <link rel="icon" type="image/jpeg" href="assets/dhanziq-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="entry-header">
+    <div class="container entry-header-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/dhanziq-logo.jpg" alt="DHANZIQ Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">DHANZIQ</span>
+          <span class="brand-tagline">Web Designing &amp; App / Ad Development (Mobile &amp; Laptop)</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <span class="pill" id="dbStatusPill">
+          <span class="pill-dot offline" id="dbStatusDot"></span>
+          <span id="dbStatusText">Checking Database...</span>
+        </span>
+        <button type="button" class="btn btn-outline btn-sm" id="viewDbBtn">
+          View Customer DB (<span id="customerCountBadge">0</span>)
+        </button>
+        <button type="button" class="btn btn-emerald btn-sm" id="headerExportBtn">
+          Export Excel (.xlsx)
+        </button>
+        <a href="main.html" class="btn btn-primary btn-sm">Go to Main Page &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="entry-main">
+    <div class="container entry-grid">
+      <!-- Left Column: DHANZIQ Overview -->
+      <section>
+        <div class="hero-kicker">Mobile &amp; Laptop Web Designing Studio</div>
+        <h1 class="entry-title">
+          Build Your Digital Presence with <span class="gradient-text">DHANZIQ</span>
+        </h1>
+        <p class="entry-subtitle">
+          We craft high-converting websites, mobile-first apps, and digital ad experiences engineered seamlessly for both <strong>Mobile</strong> and <strong>Laptop</strong> screens. Complete your customer registration to enter our Main Portal.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-tile">
+            <strong>Mobile &amp; Laptop Design</strong>
+            <span>Responsive UI tailored for smartphones, tablets, laptops, and wide desktops.</span>
+          </div>
+          <div class="feature-tile">
+            <strong>App &amp; Ad Development</strong>
+            <span>Modern web apps, brand landing pages, and digital ad campaigns built to scale.</span>
+          </div>
+          <div class="feature-tile">
+            <strong>Live Database Sync</strong>
+            <span>Every customer registration is safely saved to our connected database.</span>
+          </div>
+          <div class="feature-tile">
+            <strong>Excel Sheet Storage</strong>
+            <span>Records are stored directly in an Excel workbook (<code>DHANZIQ_Customers.xlsx</code>).</span>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-item">
+            <div class="stat-value" id="statCustomers">0</div>
+            <div class="stat-label">Registered Customers</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">5+</div>
+            <div class="stat-label">Website Categories</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Mobile &amp; Laptop Ready</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Customer Registration Form -->
+      <section class="card">
+        <div class="form-card-header">
+          <h2>Customer Registration Form</h2>
+          <p>Enter your details below to store your record in the database &amp; Excel sheet and continue to the DHANZIQ Main Page.</p>
+        </div>
+
+        <form id="customerForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="customerName">Full Name *</label>
+            <input
+              type="text"
+              id="customerName"
+              name="name"
+              class="form-control"
+              placeholder="Enter your full name"
+              required
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="customerAge">Age *</label>
+              <input
+                type="number"
+                id="customerAge"
+                name="age"
+                class="form-control"
+                placeholder="e.g. 24"
+                min="10"
+                max="120"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="customerPhone">Phone Number *</label>
+              <input
+                type="tel"
+                id="customerPhone"
+                name="phone"
+                class="form-control"
+                placeholder="e.g. +91 9876543210"
+                required
+                autocomplete="tel"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="customerAddress">Address *</label>
+            <textarea
+              id="customerAddress"
+              name="address"
+              class="form-control"
+              placeholder="Door No, Street, City, State, Pincode"
+              required
+              autocomplete="street-address"
+            ></textarea>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.86rem;color:#cbd5e1;margin-bottom:10px;cursor:pointer;">
+            <input type="checkbox" id="autoDownloadExcel" checked style="accent-color:#10b981;width:16px;height:16px;" />
+            <span>Download Excel sheet (<code>DHANZIQ_Customers.xlsx</code>) upon completion</span>
+          </label>
+
+          <label style="display:flex;align-items:center;gap:10px;font-size:0.86rem;color:#cbd5e1;margin-bottom:14px;cursor:pointer;">
+            <input type="checkbox" id="autoSendGmail" checked style="accent-color:#38bdf8;width:16px;height:16px;" />
+            <span>Send customer details to Gmail (<code>dhanushe311@gmail.com</code>)</span>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitCustomerBtn">
+              Save to DB &amp; Excel, Send to Gmail &amp; Enter Main Page &rarr;
+            </button>
+          </div>
+
+          <div class="excel-note">
+            <span>&#128202;</span>
+            <span>Customer details are saved to the database, stored in Excel (<code>.xlsx</code>), and prepared for Gmail (<code>dhanushe311@gmail.com</code>).</span>
+          </div>
+
+          <div class="status-banner" id="formStatus"></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- Customer Database Preview Modal -->
+  <div class="modal-backdrop" id="dbModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.35rem;">DHANZIQ Customer Database</h2>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">All registered customers stored in the database and ready for Excel export.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeDbModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <button type="button" class="btn btn-emerald btn-sm" id="modalExportExcelBtn">Download Excel (.xlsx)</button>
+        <a href="main.html" class="btn btn-primary btn-sm">Open Main Page &rarr;</a>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Phone Number</th>
+              <th>Address</th>
+              <th>Registered At</th>
+              <th>Gmail</th>
+            </tr>
+          </thead>
+          <tbody id="customersTableBody">
+            <tr>
+              <td colspan="7" style="text-align:center;color:var(--text-secondary);">Loading records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span id="yearSpan">2026</span> <strong>DHANZIQ</strong> &mdash; Web Designing &amp; App/Ad Development (Mobile &amp; Laptop). Owner: Dhanush.
+    </div>
+  </footer>
+
+  <script src="js/db.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

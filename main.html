@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DHANZIQ — Main Page | Web Designing &amp; App Development (Mobile &amp; Laptop)</title>
+  <link rel="icon" type="image/jpeg" href="assets/dhanziq-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation Bar: Brand on Left, 4 Required Buttons on Top-Right -->
+  <header class="top-navbar">
+    <div class="container top-navbar-inner">
+      <a href="main.html" class="brand">
+        <img src="assets/dhanziq-logo.jpg" alt="DHANZIQ Logo" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">DHANZIQ</span>
+          <span class="brand-tagline">Web Designing &amp; App / Ad Development (Mobile &amp; Laptop)</span>
+        </div>
+      </a>
+
+      <nav class="nav-right-group" aria-label="Main navigation">
+        <button type="button" class="nav-btn active" data-page="home">Home page</button>
+        <button type="button" class="nav-btn" data-page="support">Support page</button>
+        <button type="button" class="nav-btn" data-page="design">Design page</button>
+        <button type="button" class="nav-btn" data-page="about">About page</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Customer Status & Quick Excel/DB Bar -->
+  <div class="customer-ribbon">
+    <div class="container customer-ribbon-inner">
+      <div class="ribbon-user">
+        <span class="pill-dot offline" id="mainDbDot"></span>
+        <span id="activeCustomerLabel">Welcome to <strong>DHANZIQ</strong>!</span>
+      </div>
+      <div class="ribbon-actions">
+        <a href="index.html" class="btn btn-outline btn-sm">+ Register Customer</a>
+        <button type="button" class="btn btn-outline btn-sm" id="openRecordsBtn">Customer DB &amp; Inquiries</button>
+        <button type="button" class="btn btn-emerald btn-sm" id="downloadExcelMainBtn">Export Excel (.xlsx)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SECTION 1: HOME PAGE
+       ========================================================= -->
+  <section id="page-home" class="page-section active">
+    <div class="container">
+      <div class="home-hero-banner">
+        <div>
+          <div class="hero-kicker" style="margin-bottom:10px;">Mobile &amp; Laptop Website Solutions</div>
+          <h1 style="font-family:var(--font-display);font-size:clamp(1.65rem,3vw,2.4rem);font-weight:800;margin-bottom:8px;">
+            Choose Your Website Category &amp; Send to <span class="gradient-text">Gmail</span>
+          </h1>
+          <p style="color:var(--text-secondary);max-width:650px;">
+            Check one or multiple website types from the list below or click any category button directly to send your request straight to <strong>dhanushe311@gmail.com</strong>.
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="selectAllServicesBtn">Check All 5</button>
+          <button type="button" class="btn btn-outline btn-sm" id="clearAllServicesBtn">Clear Selection</button>
+        </div>
+      </div>
+
+      <!-- 5 Required Website Category Buttons + Checkboxes -->
+      <div class="website-buttons-grid" id="servicesGrid">
+        <!-- 1. Shop Web Site -->
+        <article class="service-card" data-service="Shop Web Site">
+          <div class="service-card-top">
+            <div class="service-icon">&#128722;</div>
+            <label class="service-check">
+              <input type="checkbox" class="service-checkbox" value="Shop Web Site" />
+              <span>Check</span>
+            </label>
+          </div>
+          <div>
+            <h3>Shop Web Site</h3>
+            <p>Online storefront with product catalog, cart, order inquiries, and responsive mobile + laptop checkout experience.</p>
+          </div>
+          <div class="service-meta">
+            <span class="tag">Mobile Storefront</span>
+            <span class="tag">Laptop Catalog</span>
+          </div>
+          <button type="button" class="btn btn-primary service-direct-btn" data-service="Shop Web Site">
+            Shop Web Site &rarr;
+          </button>
+        </article>
+
+        <!-- 2. Business Web Site -->
+        <article class="service-card" data-service="Business Web Site">
+          <div class="service-card-top">
+            <div class="service-icon">&#128188;</div>
+            <label class="service-check">
+              <input type="checkbox" class="service-checkbox" value="Business Web Site" />
+              <span>Check</span>
+            </label>
+          </div>
+          <div>
+            <h3>Business Web Site</h3>
+            <p>High-trust corporate &amp; service website with lead capture forms, ad landing pages, and analytics integration.</p>
+          </div>
+          <div class="service-meta">
+            <span class="tag">Lead Generation</span>
+            <span class="tag">Ad Ready</span>
+          </div>
+          <button type="button" class="btn btn-primary service-direct-btn" data-service="Business Web Site">
+            Business Web Site &rarr;
+          </button>
+        </article>
+
+        <!-- 3. Company Web Site -->
+        <article class="service-card" data-service="Company Web Site">
+          <div class="service-card-top">
+            <div class="service-icon">&#127970;</div>
+            <label class="service-check">
+              <input type="checkbox" class="service-checkbox" value="Company Web Site" />
+              <span>Check</span>
+            </label>
+          </div>
+          <div>
+            <h3>Company Web Site</h3>
+            <p>Enterprise-grade company portal showcasing teams, services, client dashboards, and multi-device support.</p>
+          </div>
+          <div class="service-meta">
+            <span class="tag">Enterprise UI</span>
+            <span class="tag">Database Driven</span>
+          </div>
+          <button type="button" class="btn btn-primary service-direct-btn" data-service="Company Web Site">
+            Company Web Site &rarr;
+          </button>
+        </article>
+
+        <!-- 4. Home Business Web Site -->
+        <article class="service-card" data-service="Home Business Web Site">
+          <div class="service-card-top">
+            <div class="service-icon">&#127968;</div>
+            <label class="service-check">
+              <input type="checkbox" class="service-checkbox" value="Home Business Web Site" />
+              <span>Check</span>
+            </label>
+          </div>
+          <div>
+            <h3>Home Business Web Site</h3>
+            <p>Tailored for home-based bakers, boutiques, tutors, freelancers, and handmade creators with WhatsApp ordering.</p>
+          </div>
+          <div class="service-meta">
+            <span class="tag">Easy Management</span>
+            <span class="tag">WhatsApp Orders</span>
+          </div>
+          <button type="button" class="btn btn-primary service-direct-btn" data-service="Home Business Web Site">
+            Home Business Web Site &rarr;
+          </button>
+        </article>
+
+        <!-- 5. Small Business Web Site -->
+        <article class="service-card" data-service="Small Business Web Site">
+          <div class="service-card-top">
+            <div class="service-icon">&#128640;</div>
+            <label class="service-check">
+              <input type="checkbox" class="service-checkbox" value="Small Business Web Site" />
+              <span>Check</span>
+            </label>
+          </div>
+          <div>
+            <h3>Small Business Web Site</h3>
+            <p>Fast, affordable digital launchpad for local stores, salons, clinics, and startups across mobile and laptop.</p>
+          </div>
+          <div class="service-meta">
+            <span class="tag">Fast Launch</span>
+            <span class="tag">Local SEO</span>
+          </div>
+          <button type="button" class="btn btn-primary service-direct-btn" data-service="Small Business Web Site">
+            Small Business Web Site &rarr;
+          </button>
+        </article>
+
+        <!-- 6. Bonus Info Card: App & Ad Development -->
+        <article class="service-card" data-service="Mobile & Laptop App / Ad Development">
+          <div class="service-card-top">
+            <div class="service-icon">&#128241;</div>
+            <label class="service-check">
+              <input type="checkbox" class="service-checkbox" value="Mobile & Laptop App / Ad Development" />
+              <span>Check</span>
+            </label>
+          </div>
+          <div>
+            <h3>Mobile &amp; Laptop App / Ad Pack</h3>
+            <p>Add custom mobile/laptop app UI or promotional ad campaigns to any website package you select.</p>
+          </div>
+          <div class="service-meta">
+            <span class="tag">Mobile + Laptop</span>
+            <span class="tag">Add-on Ready</span>
+          </div>
+          <button type="button" class="btn btn-outline service-direct-btn" data-service="Mobile & Laptop App / Ad Development">
+            Select App &amp; Ad Pack &rarr;
+          </button>
+        </article>
+      </div>
+
+      <!-- Checked List Summary & Gmail Send Panel -->
+      <div class="gmail-panel">
+        <div style="flex:1 1 380px;">
+          <h2 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:4px;">
+            Checked Website List &rarr; Send to <span style="color:var(--accent-cyan);">dhanushe311@gmail.com</span>
+          </h2>
+          <p style="font-size:0.88rem;color:var(--text-secondary);">
+            Tick multiple checkboxes above to check any list of websites, then send the complete inquiry directly to our Gmail ID.
+          </p>
+          <div class="selected-list-pills" id="selectedListPills">
+            <span class="tag">No website checked yet — click "Check" or any button above</span>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <select id="platformPreference" class="form-control" style="width:auto;min-width:190px;">
+            <option value="Mobile & Laptop">Target: Mobile &amp; Laptop</option>
+            <option value="Mobile First">Target: Mobile Only</option>
+            <option value="Laptop / Desktop">Target: Laptop / Desktop</option>
+          </select>
+          <button type="button" class="btn btn-emerald" id="sendCheckedGmailBtn">
+            Send Checked List to Gmail &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 2: SUPPORT PAGE
+       ========================================================= -->
+  <section id="page-support" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <h1>DHANZIQ <span class="gradient-text">Support Page</span></h1>
+        <p>Need help launching your Mobile or Laptop website, App, or Ad campaign? Reach DHANZIQ directly via Phone, WhatsApp, or Gmail.</p>
+      </div>
+
+      <div class="support-grid">
+        <div class="contact-card">
+          <div class="service-icon" style="width:52px;height:52px;font-size:1.5rem;">&#128222;</div>
+          <div>
+            <span class="leader-role">Direct Contact Number</span>
+            <div class="contact-number">+91 8807826067</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;">
+              Call us directly for custom website quotes, domain &amp; hosting guidance, or mobile/laptop project support.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <a href="tel:+918807826067" class="btn btn-primary">Call +91 8807826067</a>
+            <button type="button" class="btn btn-outline copy-phone-btn" data-phone="+91 8807826067">Copy Number</button>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <div class="service-icon" style="width:52px;height:52px;font-size:1.5rem;background:rgba(16,185,129,0.16);border-color:rgba(16,185,129,0.35);">&#128172;</div>
+          <div>
+            <span class="leader-role" style="color:var(--accent-emerald);">WhatsApp Support</span>
+            <div class="contact-number">+91 8807826067</div>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-top:6px;">
+              Chat instantly on WhatsApp to share design references, business details, and get real-time project updates.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;">
+            <a
+              href="https://wa.me/918807826067?text=Hello%20DHANZIQ%2C%20I%20would%20like%20to%20discuss%20a%20website%20%2F%20app%20design%20for%20Mobile%20and%20Laptop."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-emerald"
+            >
+              Chat on WhatsApp (+91 8807826067)
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+          <div>
+            <h2 style="font-family:var(--font-display);font-size:1.25rem;margin-bottom:4px;">Official Email Support</h2>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">
+              Send your website requirements or customer inquiries directly to <strong>dhanushe311@gmail.com</strong>.
+            </p>
+          </div>
+          <button type="button" class="btn btn-primary" id="supportGmailBtn">
+            Message dhanushe311@gmail.com
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 3: DESIGN PAGE (Many Website Designs: Mobile & Laptop)
+       ========================================================= -->
+  <section id="page-design" class="page-section">
+    <div class="container">
+      <div class="section-header" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+        <div>
+          <h1>DHANZIQ <span class="gradient-text">Design Page</span></h1>
+          <p>Explore <strong>120+ website &amp; app designs</strong> crafted for both <strong>Laptop</strong> and <strong>Mobile</strong> screens. Filter by category, search any industry, or switch between Laptop and Mobile previews anytime.</p>
+        </div>
+        <span class="pill" id="designCountBadge">120 Designs Ready</span>
+      </div>
+
+      <div class="design-toolbar">
+        <div class="filter-tabs" id="designFilterTabs">
+          <button type="button" class="filter-tab active" data-filter="all">All Designs (120)</button>
+          <button type="button" class="filter-tab" data-filter="shop">Shop (24)</button>
+          <button type="button" class="filter-tab" data-filter="business">Business (24)</button>
+          <button type="button" class="filter-tab" data-filter="company">Company (24)</button>
+          <button type="button" class="filter-tab" data-filter="home-small">Home &amp; Small Business (24)</button>
+          <button type="button" class="filter-tab" data-filter="app-ad">App &amp; Ad UI (24)</button>
+        </div>
+
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input
+            type="search"
+            id="designSearchInput"
+            class="form-control"
+            placeholder="Search 120 designs (e.g. bakery, shop, salon, app)..."
+            style="width:260px;padding:8px 14px;font-size:0.86rem;"
+          />
+          <div class="device-toggle" id="deviceToggle">
+            <button type="button" class="device-btn active" data-device="laptop">&#128187; Laptop View</button>
+            <button type="button" class="device-btn" data-device="mobile">&#128241; Mobile View</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="designs-grid" id="designsGrid">
+        <!-- Populated dynamically by js/main.js -->
+      </div>
+
+      <div id="designPaginationBar" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:28px;">
+        <button type="button" class="btn btn-outline" id="loadMoreDesignsBtn">Load More Designs</button>
+        <button type="button" class="btn btn-primary" id="showAllDesignsBtn">Show All 120 Designs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SECTION 4: ABOUT PAGE (Owner: Dhanush, CEO: ********)
+       ========================================================= -->
+  <section id="page-about" class="page-section">
+    <div class="container">
+      <div class="section-header">
+        <h1>About <span class="gradient-text">DHANZIQ</span></h1>
+        <p>A next-generation Web Designing and App &amp; Ad Development studio building responsive digital experiences for Mobile and Laptop users.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:18px;margin-bottom:18px;flex-wrap:wrap;">
+            <img src="assets/dhanziq-logo.jpg" alt="DHANZIQ Official Company Logo" class="about-logo-showcase" />
+            <div>
+              <h2 style="font-family:var(--font-display);font-size:1.45rem;margin-bottom:4px;">Who We Are</h2>
+              <p style="font-size:0.88rem;color:var(--accent-cyan);font-weight:600;">DHANZIQ &bull; Official Brand &amp; Web Studio</p>
+            </div>
+          </div>
+          <p style="color:var(--text-secondary);margin-bottom:14px;">
+            <strong>DHANZIQ</strong> specializes in end-to-end <strong>Web Designing</strong> and <strong>App / Ad Development</strong> across both <strong>Mobile</strong> and <strong>Laptop</strong> platforms. From local home businesses and retail shops to growing enterprises, we engineer clean interfaces backed by reliable customer databases and Excel reporting.
+          </p>
+          <p style="color:var(--text-secondary);margin-bottom:20px;">
+            Every project is crafted with modern HTML, CSS, JavaScript, and connected data workflows so businesses can capture customers, manage records, and convert traffic into loyal clients.
+          </p>
+
+          <div class="feature-grid" style="margin-bottom:0;">
+            <div class="feature-tile">
+              <strong>Dual-Device Craft</strong>
+              <span>Pixel-accurate layouts for smartphones and widescreen laptops.</span>
+            </div>
+            <div class="feature-tile">
+              <strong>Custom Solutions</strong>
+              <span>Shop, Business, Company, Home Business &amp; Small Business websites.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="leader-cards">
+          <div class="leader-card">
+            <div class="leader-avatar">D</div>
+            <div>
+              <div class="leader-role">DHANZIQ Company Owner</div>
+              <div class="leader-name">Dhanush</div>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:4px;">
+                Founder &amp; Owner leading Web Designing, Mobile/Laptop App Architecture, and Client Delivery.
+              </p>
+            </div>
+          </div>
+
+          <div class="leader-card">
+            <div class="leader-avatar" style="background:linear-gradient(135deg,#0ea5e9,#10b981);">*</div>
+            <div>
+              <div class="leader-role">Chief Executive Officer (CEO)</div>
+              <div class="leader-name">********</div>
+              <p style="font-size:0.86rem;color:var(--text-secondary);margin-top:4px;">
+                Executive Leadership overseeing Growth Strategy, Partnerships, and Digital Innovation at DHANZIQ.
+              </p>
+            </div>
+          </div>
+
+          <div class="card" style="padding:20px;">
+            <div style="font-size:0.86rem;color:var(--text-secondary);">
+              <strong>Contact &amp; Inquiries:</strong><br />
+              Phone &amp; WhatsApp: <a href="tel:+918807826067" style="color:var(--accent-cyan);">+91 8807826067</a><br />
+              Gmail: <a href="mailto:dhanushe311@gmail.com" style="color:var(--accent-cyan);">dhanushe311@gmail.com</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODAL 1: GMAIL MESSAGE COMPOSER (dhanushe311@gmail.com)
+       ========================================================= -->
+  <div class="modal-backdrop" id="gmailModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.35rem;">Send Website Request to Gmail</h2>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">Recipient: <strong>dhanushe311@gmail.com</strong></p>
+        </div>
+        <button type="button" class="modal-close" id="closeGmailModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="gmailCustomerName">Your Name</label>
+        <input type="text" id="gmailCustomerName" class="form-control" placeholder="Customer Name" />
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="gmailPlatform">Device</label>
+          <select id="gmailPlatform" class="form-control">
+            <option value="Mobile & Laptop">Mobile &amp; Laptop</option>
+            <option value="Mobile First">Mobile Only</option>
+            <option value="Laptop / Desktop">Laptop / Desktop</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="gmailCustomerPhone">Phone Number</label>
+          <input type="tel" id="gmailCustomerPhone" class="form-control" placeholder="+91 ..." />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="gmailSelectedItems">Checked Website / Design List</label>
+        <input type="text" id="gmailSelectedItems" class="form-control" readonly />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="gmailNotes">Extra Details / Message</label>
+        <textarea id="gmailNotes" class="form-control" placeholder="Describe your shop, business, or design requirements..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="gmailPreviewBody">Message Preview (Ready for dhanushe311@gmail.com)</label>
+        <textarea id="gmailPreviewBody" class="form-control" style="min-height:130px;font-size:0.83rem;"></textarea>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-primary" id="openGmailWebBtn">Open &amp; Send via Gmail</button>
+        <button type="button" class="btn btn-emerald" id="openMailtoBtn">Open Mail App (mailto)</button>
+        <button type="button" class="btn btn-outline" id="copyGmailMsgBtn">Copy Message</button>
+      </div>
+
+      <div class="status-banner" id="gmailModalStatus"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: CUSTOMER DATABASE & INQUIRY RECORDS
+       ========================================================= -->
+  <div class="modal-backdrop" id="recordsModal" aria-hidden="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-family:var(--font-display);font-size:1.35rem;">DHANZIQ Database &amp; Excel Records</h2>
+          <p style="font-size:0.85rem;color:var(--text-secondary);">Customers and Gmail inquiry logs stored in the database.</p>
+        </div>
+        <button type="button" class="modal-close" id="closeRecordsModal" aria-label="Close">&times;</button>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <button type="button" class="btn btn-emerald btn-sm" id="modalExcelBtn">Download Excel (.xlsx)</button>
+        <a href="index.html" class="btn btn-outline btn-sm">+ Add New Customer</a>
+      </div>
+
+      <h3 style="font-size:0.98rem;margin-bottom:8px;">Registered Customers</h3>
+      <div class="table-wrap" style="margin-bottom:20px;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Phone</th>
+              <th>Address</th>
+            </tr>
+          </thead>
+          <tbody id="mainCustomersBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="font-size:0.98rem;margin-bottom:8px;">Website Inquiries Sent to dhanushe311@gmail.com</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Inquiry ID</th>
+              <th>Customer</th>
+              <th>Selected List</th>
+              <th>Platform</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="mainInquiriesBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      &copy; <span id="mainYearSpan">2026</span> <strong>DHANZIQ</strong> &mdash; Owner: <strong>Dhanush</strong> | CEO: <strong>********</strong> | Support: <strong>+91 8807826067</strong> | Email: <strong>dhanushe311@gmail.com</strong>
+    </div>
+  </footer>
+
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
